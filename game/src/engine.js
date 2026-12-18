@@ -185,22 +185,23 @@ export function showcaseState(scene) {
   const duel = startDuel(campaign);
   // A readable mid-duel: both hands full, cards already clashed in the
   // middle, shields up, one ember chain lit.
-  duel.player.hand = ["phoenix", "cinder-fox", "storm-roc", "pearl-medic", "sun-lion"];
+  duel.player.hand = ["phoenix", "magma-turtle", "storm-roc", "pearl-medic", "sun-lion"];
   duel.foe.hand = ["tide-serpent", "magma-turtle", "volt-imp", "elder-oak", "solar-flare"];
   duel.player.energy = 5; duel.player.maxEnergy = 5;
   duel.foe.energy = 3; duel.foe.maxEnergy = 5;
   duel.player.shield = 6; duel.foe.shield = 4;
-  duel.player.hp = 31; duel.foe.hp = 22;
+  duel.player.hp = 31; duel.foe.hp = 20;
   duel.turn = 4;
   duel.player.played = [
     { who: "player", card: cardById("cinder-fox"), bonus: 0, dealt: 3, hit: 3 },
     { who: "player", card: cardById("lava-lance"), bonus: 2, dealt: 7, hit: 7 },
+    { who: "player", card: cardById("cinder-fox"), bonus: 5, dealt: 8, hit: 8 },
   ];
   duel.foe.played = [
     { who: "foe", card: cardById("frost-wave"), bonus: 0, dealt: 5, hit: 5 },
   ];
-  duel.player.chain = 1; duel.player.lastSuit = "ember";
-  duel.log = ["You play LAVA LANCE for 7 (chain +2).", "EMBER CHAIN x2 — match the suit again!"];
+  duel.player.chain = 2; duel.player.lastSuit = "ember";
+  duel.log = ["You play CINDER FOX for 8 (chain +5).", "EMBER CHAIN x3 — 18 damage this turn!"];
   if (scene === "cover" || scene === "play") return campaign;
   if (scene === "win") {
     duel.foe.hp = 0; duel.winner = "player";
