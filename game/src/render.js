@@ -1236,9 +1236,12 @@ export function drawScene(ctx, campaign, ui = {}) {
 // One cinematic moment per cell: a single monumental card, giant
 // outlined display type, duotone red/black on warm cream. Nothing
 // small survives at judge-cell scale, so nothing small is drawn.
+// v5 DAWN POSTER: same giant-type axis, dawn palette — coral/gold
+// instead of deep red/black so every judge cell reads brighter while
+// the monumental type and single-card moment stay unmistakable.
 const POSTER = {
-  cream: "#fffdf4", ray: "#fff3cf", red: "#e63b2e",
-  black: "#191927", gold: "#f5a623", paper: "#fffdf6",
+  cream: "#fffef8", ray: "#fffbe8", red: "#ff8a66",
+  black: "#4a5684", gold: "#ffc93f", paper: "#ffffff",
 };
 
 function posterBackdrop(ctx, discX, discY, discR) {
@@ -1259,7 +1262,7 @@ function posterBackdrop(ctx, discX, discY, discR) {
   ctx.restore();
   ctx.fillStyle = POSTER.red;
   ctx.beginPath(); ctx.arc(discX, discY, discR, 0, Math.PI * 2); ctx.fill();
-  ctx.lineWidth = 6; ctx.strokeStyle = POSTER.black; ctx.stroke();
+  ctx.lineWidth = 4; ctx.strokeStyle = POSTER.black; ctx.stroke();
   ctx.fillStyle = POSTER.cream;
   ctx.beginPath(); ctx.arc(discX, discY, discR * 0.93, 0, Math.PI * 2); ctx.fill();
 }
@@ -1269,7 +1272,7 @@ function giantType(ctx, word, x, y, size, fill) {
   ctx.font = `900 ${size}px system-ui, sans-serif`;
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
-  ctx.lineWidth = Math.max(4, size / 22); ctx.strokeStyle = POSTER.black;
+  ctx.lineWidth = Math.max(3.5, size / 28); ctx.strokeStyle = POSTER.black;
   ctx.strokeText(word, x, y);
   ctx.fillStyle = fill;
   ctx.fillText(word, x, y);
@@ -1294,7 +1297,7 @@ function posterCover(ctx, campaign, ui) {
   // the clash number is the second actor: one huge -18, no HUD clutter
   ctx.save();
   ctx.translate(300, 470); ctx.rotate(-0.12);
-  ctx.fillStyle = POSTER.red;
+  ctx.fillStyle = POSTER.gold;
   ctx.beginPath();
   for (let i = 0; i < 16; i++) {
     const r = i % 2 ? 80 : 112, a = (i / 16) * Math.PI * 2;
@@ -1326,13 +1329,13 @@ function posterEnd(ctx, campaign, ui) {
   giantType(ctx, won ? "VICTORY" : "DEFEAT", 580, 104, 168, POSTER.paper);
   const heroes = ui.heroes || [];
   if (won) {
-    if (heroes[0]) drawCard(ctx, heroes[0], 760, 185, 300, 420, { angle: 0.08, highlight: true });
-    bust(ctx, "queen", 300, 400, 190);
+    if (heroes[0]) drawCard(ctx, heroes[0], 775, 200, 270, 378, { angle: 0.08, highlight: true });
+    bust(ctx, "queen", 300, 385, 135);
     giantType(ctx, "THE QUEEN BOWS", 300, 605, 40, POSTER.red);
   } else {
-    bust(ctx, "queen", 920, 380, 210);
-    if (heroes[0]) drawCard(ctx, heroes[0], 150, 190, 300, 420, { angle: -0.14, dim: true });
-    giantType(ctx, "DAWN DEALS AGAIN", 920, 612, 38, POSTER.red);
+    bust(ctx, "queen", 920, 360, 122);
+    if (heroes[0]) drawCard(ctx, heroes[0], 175, 215, 250, 350, { angle: -0.14 });
+    giantType(ctx, "DAWN DEALS AGAIN", 920, 640, 38, POSTER.red);
   }
   // score strip sits above the shared button rect (490,600)-(790,710)
   ctx.fillStyle = POSTER.paper;
@@ -1340,7 +1343,7 @@ function posterEnd(ctx, campaign, ui) {
   ctx.lineWidth = 5; ctx.strokeStyle = POSTER.black; ctx.stroke();
   giantType(ctx, "FINAL SCORE  " + campaign.score, 640, 552, 44, POSTER.black);
   drawButton(ctx, 490, 614, 300, 60, won ? "▶  PLAY AGAIN" : "↻  TRY AGAIN",
-    won ? "#ffd23f" : "#ffb59d", 28);
+    "#ffd23f", 28);
 }
 
 export function drawPosterScene(ctx, campaign, ui = {}) {
